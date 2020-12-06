@@ -12,13 +12,12 @@ For usage information type:
 
 `CertiCoq Compile <options> <definition>.`
 
-This command (recursively) compiles a Gallina definition to a C program. The relevant environment dependencies are compiled as well.  
-The command will generate four files: 
+This command (recursively) compiles a Gallina definition to a C program. The relevant environment dependencies are compiled as well. The command will generate four files: 
 
 * filename.c and filename.h :  The generated C code and the corresponding header file. 
 * glue.filename.c and glue.filename.h : Automatically generated glue code (and the corresponding header file) to construct and destruct Gallina values from C. 
 
-By default, the filename will be the fully qualified name of the compiled definition.
+By default, the filename will be the fully qualified name of the definition to be compiled.
 
 The command options are: 
 
@@ -36,9 +35,26 @@ The command options are:
 
 * -args N : Maximum number of (user) arguments in the generated C code. The default is N=5. The rest of the arguments are passed using a global array. 
 
-# Extracting constants to C functions
+# Extracting constants to C functions (experimental)
+
+CertiCoq allows to map Gallina constants (including axioms) to specific C functions.
+
+`CertiCoq Compile <options> <definitions>
+Extract Constants [ constant1 => "c_function1", ... , constantN => "c_functionN" ]
+Include [ "file1.h", ... , "fileM.h" ].`
+
+The above command will map specify which Gallina constants are compiled to which functions and the files that contain the function declarations (that will be included in the generated C code). 
+
+An N-ary Gallina function should be implemented with an N-ary C function. Note that in Gallina the constant is still a first-class function that can be handled as an ordinary function (e.g., partial application).  
+
+A 0-ary Gallina definition should be implemented with a 0-ary C function.
+
+Note that functions implemented in C cannot (currently) allocate data on the CertiCoq heap.
+
+The arguments and the results of the C functions must fit into machine integers (default 64 bits). Opaque types realized in C must be either pointers _outside_ the Certicoq heap or have an 64bit unboxed representation with the least significant bit set to 1 (for compatibility with CertiCoq's garbage collector).  
+
 
 # Compiling the generated C code
 
-# Printing λ_ANF 
+# Printing λANF 
 
