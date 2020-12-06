@@ -23,7 +23,7 @@ The command options are:
 
 * -file "filename" : Specify the filename of the generated C files. 
 
-* -ext "filename" : Specify a suffix to be appended to the filename.  
+* -ext "suff" : Specify a suffix to be appended to the filename.  
 
 * -cps : compiles the program to continuation-passing style. The default is direct-style compilation. Note that cps is generally less efficient and it will result in around 2x overhead.
 
@@ -34,6 +34,8 @@ The command options are:
 * -time_anf : print timing info for each phase of the λANF pipeline.
 
 * -args N : Maximum number of (user) arguments in the generated C code. The default is N=5. The rest of the arguments are passed using a global array. 
+
+Note that compiling code that contains computationally relevant axioms will fail, unless user specifies C functions that realize the axiom. (next section).
 
 # Extracting constants to C functions (experimental)
 
@@ -65,7 +67,16 @@ The recommended compilation command is:
 
 `gcc -o <file> -Wno-everything -O2 -fomit-frame-pointer gc_stack.c filename.c glue.filename.c <other_files>`
 
-where `filename.c` is the generated Ccode,  `glue.filename.c1 the generated glue code, and `gc_stack.c` is the garbage collector implementation.
+where `filename.c` is the generated Ccode,  `glue.filename.c` the generated glue code, and `gc_stack.c` is the garbage collector implementation.
 
 # Printing λANF 
+
+The CertiCoq plugin allows to emit λANF, the core intermediate representation of CertiCoq. 
+
+`CertiCoq Show IR <options> <definition>.`
+
+`CertiCoq Show IR <options> <definition> Extract Constants [ constant1 => "c_function1", ... , constantN => "c_functionN" ].`
+
+Note that the program is printed after compilation through the λANF pipeline, and it is closure converted and hoisted (i.e., all functions are defined at the top-level, just as a C program). 
+
 
