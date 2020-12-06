@@ -49,9 +49,9 @@ An N-ary Gallina function should be implemented with an N-ary C function. Note t
 
 A 0-ary Gallina definition should be implemented with a 0-ary C function.
 
-Note that functions implemented in C cannot (currently) allocate data on the CertiCoq heap.
+Note that functions implemented in C cannot (currently) allocate data on the CertiCoq heap. They can only manipulate Gallina data structures that are allocated by the compiled program.
 
-The arguments and the results of the C functions must fit into machine integers (default 64 bits). Opaque types realized in C must be either pointers _outside_ the Certicoq heap or have an 64bit unboxed representation with the least significant bit set to 1 (for compatibility with CertiCoq's garbage collector).  
+The arguments and the results of the C functions must fit into machine integers (default 64 bits). Opaque datatypes realized in C must be either pointers _outside_ the Certicoq heap or have an 64bit unboxed representation with the least significant bit set to 1 (for compatibility with CertiCoq's garbage collector).  
 
 
 # Compiling the generated C code
