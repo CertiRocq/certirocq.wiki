@@ -37,7 +37,7 @@ The command options are:
 
 # Extracting constants to C functions (experimental)
 
-CertiCoq allows to map Gallina constants (including axioms) to specific C functions.
+CertiCoq supports mapping Gallina constants (including axioms) to specific C functions.
 
 `CertiCoq Compile <options> <definitions>
 Extract Constants [ constant1 => "c_function1", ... , constantN => "c_functionN" ]
