@@ -77,6 +77,6 @@ The CertiCoq plugin allows to emit λANF, the core intermediate representation o
 
 `CertiCoq Show IR <options> <definition> Extract Constants [ constant1 => "c_function1", ... , constantN => "c_functionN" ].`
 
-Note that the program is printed after compilation through the λANF pipeline, and it is closure converted and hoisted (i.e., all functions are defined at the top-level, just as a C program). 
+Note that the program is printed after compilation through the λANF pipeline, and it is closure-converted and hoisted (i.e., all functions are defined at the top-level, just as a C program). 
 
 
