@@ -67,7 +67,7 @@ The recommended compilation command is:
 
 `gcc -o <file> -Wno-everything -O2 -fomit-frame-pointer gc_stack.c filename.c glue.filename.c <other_files>`
 
-where `filename.c` is the generated Ccode,  `glue.filename.c` the generated glue code, and `gc_stack.c` is the garbage collector implementation.
+where `filename.c` is the generated C code,  `glue.filename.c` the generated glue code, and `gc_stack.c` is the garbage collector implementation.
 
 # Printing λANF 
 
