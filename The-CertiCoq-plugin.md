@@ -56,5 +56,16 @@ The arguments and the results of the C functions must fit into machine integers 
 
 # Compiling the generated C code
 
+One the C files are generated they can be compiled with an ordinary C compiler (like gcc or clang) or the CompCert verified compiler. The generated C files must be link with the garbage collector. 
+
+This is currently done manually:   (TODO: better way of doing this?)
+* The files gc_stack.c (or gc.c if -cps is used), gc.h, values.h must be in the same directory as the generated C code. These files are in `theories/runtime` and must be copied manually. 
+
+The recommended compilation command is: 
+
+`gcc -o <file> -Wno-everything -O2 -fomit-frame-pointer gc_stack.c filename.c glue.filename.c <other_files>`
+
+where `filename.c` is the generated Ccode,  `glue.filename.c1 the generated glue code, and `gc_stack.c` is the garbage collector implementation.
+
 # Printing λANF 
 
