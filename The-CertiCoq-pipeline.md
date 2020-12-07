@@ -6,33 +6,37 @@ We reify a Gallina program to its Gallina AST using [MetaCoq](https://github.com
 2. **Erasure** (PCUIC -> λbox)  
 We erase types and proofs using [MetaCoq](https://github.com/MetaCoq)'s verified erasure.
 
-3. **Remove Constructor Parameters** (λbox -> L2)
+3. **λbox -> L2**  
+L2 is a slight variation of λbox.  
+Status: Proof pending
 
-4. **Eta-expand branches** (L3 -> L3)
+4. **Fully-applied constructors** (L3 -> L3)
+Eta expands constructor applications so that constructors are fully applied and removes type parameters.  
+Status: Proof pending
 
-4. **Let-bind environment** (L3 -> L4)
-
+5. **Eta-expand branches** (L3 -> L3)  
+Ensures that expressions in the arms of pattern-matching construct are lambdas.  
 Status: Verified
 
-5. **ANF translation** (L4 -> λΑΝF)  
-Converts L4 to λANF, the core intermediate representation of CertiCoq. By default we use direct-style translation, but 
+6. **Let-bind environment** (L3 -> L4)  
+Let-binds the environment of at the beginning of the program.  
+Status: Verified
 
-Status: Proof underway for CPS translation. No proof for direct translation.
+7. **ANF translation** (L4 -> λΑΝF)  
+Converts L4 to λANF, the core intermediate representation of CertiCoq. By default we use direct-style translation, but  
+Status: Proof underway for CPS translation. Proof pending for direct translation.
 
-6. **ANF pipeline** (λΑΝF -> λΑΝF^C)  
-
-The λΑΝF pipeline consists on 13 passes built from of 7 distinct transformations:   
-Inlining, Shrinking, Uncurrying, Lambda lifting, Closure conversion, Hoisting, Dead parameter elimination
-
-Status: Each of these phases are verified. The λΑΝF comes with an _end-to-end_ compositional compiler correctness theorem. ([Top-level theorems](https://github.com/PrincetonUniversity/certicoq/blob/master/theories/L6_PCPS/toplevel_theorems.v)).
-
+8. **ANF pipeline** (λΑΝF -> λΑΝF^C)  
+The λΑΝF pipeline consists on 13 passes built from of 7 distinct transformations:  
+**Inlining, Shrinking, Uncurrying, Lambda lifting, Closure conversion, Hoisting, Dead parameter elimination**  
+Status: Verified  
+Each of the phases are verified. The λΑΝF comes with an _end-to-end_ compositional compiler correctness theorem. ([Top-level theorems](https://github.com/PrincetonUniversity/certicoq/blob/master/theories/L6_PCPS/toplevel_theorems.v)).  
 The implementation and proof is documented in Zoe Paraskevopoulou's [thesis](http://zoep.github.io/thesis_final.pdf).
 
 
-7. **C-code generation**  (λΑΝF^C -> Clight)  
-Compiles λΑΝF^C to C-code.  
-Currently there are two code-generation procedures:  
-- The old code generator, that can only handle CPS code. (Documented in Olivier Savary Bélanger [thesis](https://dataspace.princeton.edu/handle/88435/dsp01zw12z817f))  
+9. **C-code generation**  (λΑΝF^C -> Clight)  
+Compiles λΑΝF^C to C-code.  Currently there are two code-generation procedures:  
+- The old code generator, that can only handle CPS code. (Documented in Olivier Savary Bélanger's [thesis](https://dataspace.princeton.edu/handle/88435/dsp01zw12z817f))  
   Status: Proof underway
 - The new code generator, that handles the full fragment of λΑΝF^C.    
   Status: Proof pending
