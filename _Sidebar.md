@@ -1,5 +1,5 @@
 * [Home](https://github.com/PrincetonUniversity/certicoq/wiki/Home)
-* [The CertiCoq Pipeline](https://github.com/PrincetonUniversity/certicoq/wiki/The-CertiCoq-plugin)
+* [The CertiCoq Plugin](https://github.com/PrincetonUniversity/certicoq/wiki/The-CertiCoq-plugin)
 * [The CertiCoq Pipeline](https://github.com/PrincetonUniversity/certicoq/wiki/The-CertiCoq-pipeline)
 * [Glue Code and FFI](https://github.com/PrincetonUniversity/certicoq/wiki/Glue-Code-and-FFI)
 * [Garbage Collection](https://github.com/PrincetonUniversity/certicoq/wiki/Garbage-Collection)
