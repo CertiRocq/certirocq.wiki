@@ -36,7 +36,7 @@ The implementation and proof is documented in Zoe Paraskevopoulou's [thesis](htt
 
 9. **C-code generation**  (λΑΝF^C -> Clight)  
 Compiles λΑΝF^C to C-code.  Currently there are two code-generation procedures:  
-- The old code generator, that can only handle CPS code. This phase is documented in Olivier Savary Bélanger's [thesis](https://dataspace.princeton.edu/handle/88435/dsp01zw12z817f))  
+- The old code generator, that can only handle CPS code. This phase is documented in Olivier Savary Bélanger's [thesis](https://dataspace.princeton.edu/handle/88435/dsp01zw12z817f)  
   Status: Proof underway
 - The new code generator, that handles the full fragment of λΑΝF^C.    
   Status: Proof pending
