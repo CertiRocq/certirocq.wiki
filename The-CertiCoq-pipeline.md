@@ -10,7 +10,7 @@ We erase types and proofs using [MetaCoq](https://github.com/MetaCoq)'s verified
 L2 is a slight variation of λbox.  
 Status: Proof pending
 
-4. **Fully-applied constructors** (L3 -> L3)
+4. **Fully-applied constructors** (L2 -> L3)  
 Eta expands constructor applications so that constructors are fully applied and removes type parameters.  
 Status: Proof pending
 
@@ -36,7 +36,7 @@ The implementation and proof is documented in Zoe Paraskevopoulou's [thesis](htt
 
 9. **C-code generation**  (λΑΝF^C -> Clight)  
 Compiles λΑΝF^C to C-code.  Currently there are two code-generation procedures:  
-- The old code generator, that can only handle CPS code. (Documented in Olivier Savary Bélanger's [thesis](https://dataspace.princeton.edu/handle/88435/dsp01zw12z817f))  
+- The old code generator, that can only handle CPS code. This phase is documented in Olivier Savary Bélanger's [thesis](https://dataspace.princeton.edu/handle/88435/dsp01zw12z817f))  
   Status: Proof underway
 - The new code generator, that handles the full fragment of λΑΝF^C.    
   Status: Proof pending
