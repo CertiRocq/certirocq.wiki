@@ -28,7 +28,8 @@ Status: Proof underway for CPS translation. Proof pending for direct translation
 
 8. **ANF pipeline** (λΑΝF -> λΑΝF^C)  
 The λΑΝF pipeline consists on 13 passes built from of 7 distinct transformations:  
-**Inlining, Shrinking, Uncurrying, Lambda lifting, Closure conversion, Hoisting, Dead parameter elimination**  
+**Inlining, Shrinking, Uncurrying, Lambda lifting, Closure conversion, Hoisting, Dead parameter elimination**
+The code is compiled to λΑΝF^C a subset of the ANF language that has no nested functions and as such it has flat-scoping and no closures (closures are explicitly introduced by means of closure conversion).
 Status: Verified  
 Each of the phases are verified. The λΑΝF comes with an _end-to-end_ compositional compiler correctness theorem. ([Top-level theorems](https://github.com/PrincetonUniversity/certicoq/blob/master/theories/L6_PCPS/toplevel_theorems.v)).  
 The implementation and proof is documented in Zoe Paraskevopoulou's [thesis](http://zoep.github.io/thesis_final.pdf).
