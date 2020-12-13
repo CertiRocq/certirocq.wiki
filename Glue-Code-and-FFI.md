@@ -21,6 +21,8 @@ The `cons` constructor takes 2 arguments, one for the head, and one for the tail
 
 The `unsigned long long` C type in here is the uniform value type for 64-bit mode of CertiCoq. CertiCoq currently cannot generate code with C `typedef`s, so the generated code has `unsigned long long` instead of a type alias like `value`, which is defined in `values.h` so the programmer can use it in their main C file.
 
+These `struct`s reflect how CertiCoq represents Coq values in C, just without the header. [[You can read more about the value representation here.|Memory Model and Garbage Collection]]
+
 2. C functions to construct Coq values. For the `list` type, you would have:
 
 ```c
