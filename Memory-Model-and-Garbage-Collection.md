@@ -8,7 +8,7 @@ N-ary constructors with N>0, are represented as pointers to the second word of a
 Note that the arity of a constructor does not include the parameters of the inductive type. These are erased during compilation.
 
 # The CertiCoq Heap
-CertiCoq allocates values in the CertiCoq heap. The CertiCoq heap is an array of linear memory regions. Each linear region (i.e., generation) is twice the size of the previous one.
+CertiCoq allocates values in the CertiCoq heap. The CertiCoq heap is an array of linear memory regions. Each linear region (i.e., generation) has twice the size of the previous one.
 
 # Garbage Collection
 CertiCoq uses a generational garbage collector to collect unreachable objects from the CertiCoq heap. The generated C code performs a garbage collection test to determine if there is enough memory for all the allocations of the program until the next garbage collection test, and invokes the garbage collector if there is not. Garbage collection tests are placed upon function entry and after the return of (non-tail) function calls in the body of a function.
