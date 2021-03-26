@@ -41,5 +41,5 @@ Compiles λΑΝF^C to C-code.  Currently there are two code-generation procedure
 - The old code generator, that can only handle CPS code. This phase is documented in Olivier Savary Bélanger's [thesis](https://dataspace.princeton.edu/handle/88435/dsp01zw12z817f)  
   Status: Proof underway
 - The new code generator, that handles the full fragment of λΑΝF^C.    
-  Status: Proof pending
+  Status: Proof underway
 
