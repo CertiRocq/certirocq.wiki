@@ -24,7 +24,7 @@ Status: Verified
 
 7. **ANF translation** (L4 -> λΑΝF)  
 Converts L4 to λANF, the core intermediate representation of CertiCoq. By default we use direct-style translation, but  
-Status of CPS translation: Verified 
+Status of CPS translation: Verified  
 Status of direct translation: Proof underway
 
 8. **ANF pipeline** (λΑΝF -> λΑΝF^C)  
