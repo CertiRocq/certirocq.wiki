@@ -1,4 +1,4 @@
-The CertiCoq plugin provides commands to compile Gallina programs to Clight [1]. It uses the extracted sources of CertiCoq to OCaml. 
+The CertiCoq plugin provides commands to compile Gallina programs to Clight [1], register external functions realized in C and compiling and running the generated C code. It uses the extracted sources of CertiCoq to OCaml. 
 
 The CertiCoq plugin can be loaded with: 
  
