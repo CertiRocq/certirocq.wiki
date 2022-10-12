@@ -55,6 +55,12 @@ Note that functions implemented in C cannot (currently) allocate data on the Cer
 
 The arguments and the results of the C functions must fit into machine integers (default 64 bits). Opaque datatypes realized in C must be either pointers _outside_ the Certicoq heap or have an 64bit unboxed representation with the least significant bit set to 1 (for compatibility with CertiCoq's garbage collector).  
 
+For modular registration of extracted constants, use the `CertiCoq Register` command:
+
+`CertiCoq Register [ constant1 => "c_function1", ... , constantN => "c_functionN" ]
+Include [ "file1.h", ... , "fileM.h" ].`
+
+The effects of `CertiCoq Register` commands can be accumulated to register FFI functions, and is taken into account in subsequent calls to the  `CertiCoq Compile` commands.
 
 # Compiling the generated C code
 
