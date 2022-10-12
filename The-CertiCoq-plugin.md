@@ -62,6 +62,15 @@ Include [ "file1.h", ... , "fileM.h" ].`
 
 The effects of `CertiCoq Register` commands can be accumulated to register FFI functions, and is taken into account in subsequent calls to the  `CertiCoq Compile` commands.
 
+When loading `CertiCoq.CertiCoq`, one gets FFI implementations for primitive integer (`CertiCoq.PrimInt63`) and floating point (`CertiCoq.PrimFloats`) operations along with an interface for calling Coq back `CertiCoq.CoqMsgFFI`. This module provides the following functions that are realized by calling back Coq:
+
+``
+Axiom (coq_msg_info : string -> unit).
+Axiom (coq_msg_notice : string -> unit).
+Axiom (coq_msg_debug : string -> unit).
+Axiom (coq_user_error : string -> unit).
+``
+
 # Compiling the generated C code
 
 One the C files are generated they can be compiled with an ordinary C compiler (like gcc or clang) or the CompCert verified compiler. The generated C files must be link with the garbage collector. 
@@ -74,6 +83,10 @@ The recommended compilation command is:
 `gcc -o <file> -Wno-everything -O2 -fomit-frame-pointer gc_stack.c filename.c glue.filename.c <other_files>`
 
 where `filename.c` is the generated C code,  `glue.filename.c` the generated glue code, and `gc_stack.c` is the garbage collector implementation.
+
+# Compiling and running programs
+
+The `CertiCoq Run` command provides an all-in-one command that produces C files, compiles them with `gcc` (preferably) or `clang` and runs them, redirecting the standard output in the `info` buffer of Coq and standard error in the error output of Coq. 
 
 # Printing λANF 
 
