@@ -62,6 +62,8 @@ Include [ "file1.h", ... , "fileM.h" ].`
 
 The effects of `CertiCoq Register` commands can be accumulated to register FFI functions, and is taken into account in subsequent calls to the  `CertiCoq Compile` commands.
 
+# Default FFI implementations
+
 When loading `CertiCoq.CertiCoq`, one gets FFI implementations for primitive integer (`CertiCoq.PrimInt63`) and floating point (`CertiCoq.PrimFloats`) operations along with an interface for calling Coq back `CertiCoq.CoqMsgFFI`. This module provides the following functions that are realized by calling back Coq:
 
 ``
