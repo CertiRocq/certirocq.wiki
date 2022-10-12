@@ -1,5 +1,6 @@
 * [Home](https://github.com/PrincetonUniversity/certicoq/wiki/Home)
 * [The CertiCoq Plugin](https://github.com/PrincetonUniversity/certicoq/wiki/The-CertiCoq-plugin)
+* [The Bootstrapped Plugins](https://github.com/PrincetonUniversity/certicoq/wiki/The-bootstrapped-plugins)
 * [The CertiCoq Pipeline](https://github.com/PrincetonUniversity/certicoq/wiki/The-CertiCoq-pipeline)
 * [Glue Code and FFI](https://github.com/PrincetonUniversity/certicoq/wiki/Glue-Code-and-FFI)
 * [Memory Model and Garbage Collection](https://github.com/PrincetonUniversity/certicoq/wiki/Memory-Model-and-Garbage-Collection)
