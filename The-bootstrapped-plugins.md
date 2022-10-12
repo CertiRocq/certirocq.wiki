@@ -4,7 +4,7 @@ The CertiCoqC plugin (`Require Import CertiCoqC.CertiCoqC`) provides the exact s
 
 Commands are simply prefixed with `CertiCoqC` rather than `CertiCoq`.
 
-# The CertiCoqChk plugin
+# The CertiCoqCheck plugin
 
 This plugin (`Require Import CertiCoqCheck.Loader`) provides a CertiCoq-compiled version of MetaCoq's safe checker, i.e., a verified type-checker for Coq compiled with a verified compiler. 
 
