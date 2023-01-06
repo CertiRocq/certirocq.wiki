@@ -4,7 +4,7 @@ Welcome to the CertiCoq wiki. The Wiki provides documentation for the CertiCoq c
 
 1. [The CertiCoq Plugin](https://github.com/PrincetonUniversity/certicoq/wiki/The-CertiCoq-plugin)  
 Useful information about the usage of the CertiCoq plugin. 
-2. [The bootstrapped CertiCoqC and CertiCoqChk Plugins](https://github.com/PrincetonUniversity/certicoq/wiki/The-boostrapped-plugins)  
+2. [The bootstrapped CertiCoqC and CertiCoqChk Plugins](https://github.com/PrincetonUniversity/certicoq/wiki/The-bootstrapped-plugins)  
 Useful information about the bootstrapped plugins.
 3. [The CertiCoq Pipeline](https://github.com/PrincetonUniversity/certicoq/wiki/The-CertiCoq-pipeline)  
 Information about the CertiCoq pipeline and its current verification status.
