@@ -22,4 +22,5 @@ The garbage collector determines the live portion of the heap by following the c
 
 
 [1] [Memory Representation of Values](https://dev.realworldocaml.org/runtime-memory-layout.html), in _Real World OCaml_, (Chapter 20, in 1st edition 2014; Chapter 23 in 2nd edition 2022). J. Hickey, A. Madhavapeddy, and Y. Minsky.
+
 [2] Certifying Graph-Manipulating C Programs via Localizations within Data Structures. Shengyi Wang, Qinxiang Cao, Anshuman Mohan, and Aquinas Hobor. OOPSLA: Conference on Object-Oriented Programming Systems, Languages, and Applications (OOPSLA 2019), Athens, Greece, October 2019.
