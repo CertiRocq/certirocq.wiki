@@ -12,3 +12,5 @@ Information about the CertiCoq pipeline and its current verification status.
 Information about interfacing with the generated C code.
 5. [Memory Model and Garbage Collection](https://github.com/PrincetonUniversity/certicoq/wiki/Memory-Model-and-Garbage-Collection)  
 Lightweight description of CertiCoq's memory representation and runtime. 
+6. [When C code allocates on the Coq heap](When-C-code-allocates-on-the-Coq-heap)  
+How to write C functions that interface with Coq functions
