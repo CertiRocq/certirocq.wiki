@@ -50,8 +50,6 @@ value *get_args(value v) {
 }
 ```
 
-Notice how for the `nil` constructor you always get a null pointer (redundant but there for convention), but for the `cons` constructor you get a pointer to an "array" of arguments..
-
 **4. C functions to print Coq value representations as S-expressions.** For each of the Coq types specified in the `CertiCoq Generate Glue` command, you will have a separate function. For instance, for the `list` type, this would be:
 
 ```c
