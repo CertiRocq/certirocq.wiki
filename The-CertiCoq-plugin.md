@@ -114,7 +114,7 @@ where `filename.c` is the generated C code, `glue.c` is the generated glue code,
 
 There are a few options for `${RUNTIME_LIBS}`:
 
-- It must include `gc_stack.o` when using the ANF pipeline or `gc_stack.o` when using the CPS pipeline.
+- It must include `gc_stack.o` when using the ANF pipeline or `gc.o` when using the CPS pipeline.
 - If the code is expected to be linked to Coq afterwards, use `coq_ffi.o` to bind the `coq_msg_*` functions with Coq's code. Otherwise use `coq_c_ffi.o` to bind those to functions that print to standard output and standard error, or exit the program after printing a message on `coq_user_error`.
 - If the code is using primitive integers or floats, it must include `prim_int63.o` and `prim_floats.o` respectively.
 
