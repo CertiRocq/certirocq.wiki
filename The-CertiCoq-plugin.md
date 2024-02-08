@@ -91,26 +91,48 @@ Axiom (coq_msg_debug : string -> unit).
 Axiom (coq_user_error : string -> unit).
 ```
 
+These send message to the various channels available in Coq's IDEs (info, notices, debug) or raise an error. 
+
 # Compiling the generated C code
 
 Once the C files are generated they can be compiled with an ordinary C compiler (like GCC or Clang) or the CompCert verified compiler. The generated C files must be linked with the garbage collector. 
 
-This is currently done manually:   (TODO: better way of doing this?)
-* The files `gc_stack.c` (or `gc.c` if -cps is used), gc.h, values.h must be in the same directory as the generated C code. These files are in `theories/runtime` and must be copied manually. 
-
-The recommended compilation command is: 
-
+This is currently done manually:
+* The files `gc_stack.c` (or `gc.c` if -cps is used), gc.h, values.h must be included (and .o files linked) from the `RUNTIME_PATH` directory 
+which one can define as:
 ```
-gcc -o <file> -Wno-everything -O2 -fomit-frame-pointer -I certicoq/plugin/runtime certicoq/plugin/runtime/gc_stack.c filename.c glue.c <other_files>
+RUNTIME_PATH=`coqc -where`/user-contrib/CertiCoq/Plugin/runtime/
 ```
 
-where `filename.c` is the generated C code, `glue.c` is the generated glue code, and `gc_stack.c` is the garbage collector implementation.
+The recommended compilation command is then: 
 
-Make sure that the `certicoq/plugin/runtime` occurrences in the paths point to your CertiCoq repository clone. If you are installing with the OPAM command, you can also point to `~/.opam/4.13.1+flambda/.opam-switch/build/coq-certicoq.dev+8.17/plugin/runtime`. (though the folder names depending on the OCaml or CertiCoq version may be different on your machine.)
+```
+gcc -o <file> -Wno-everything -O2 -fomit-frame-pointer -I ${RUNTIME_PATH} -L ${RUNTIME_PATH} ${RUNTIME_LIBS} filename.c glue.c <other_files>
+```
+
+where `filename.c` is the generated C code, `glue.c` is the generated glue code, and `${RUNTIME_LIBS}` is the CertiCoq runtime including the garbage collector implementation and FFI bindings.
+
+There are a few options for `${RUNTIME_LIBS}`:
+
+- It must include `gc_stack.o` when using the ANF pipeline or `gc_stack.o` when using the CPS pipeline.
+- If the code is expected to be linked to Coq afterwards, use `coq_ffi.o` to bind the `coq_msg_*` functions with Coq's code. Otherwise use `coq_c_ffi.o` to bind those to functions that print to standard output and standard error, or exit the program after printing a message on `coq_user_error`.
+- If the code is using primitive integers or floats, it must include `prim_int63.o` and `prim_floats.o` respectively.
+
+Hence the standard setting to build a standalone executable is:
+```
+RUNTIME_LIBS = gc_stack.o coq_c_ffi.o prim_int63.o prim_floats.o
+``` 
 
 # Compiling and running programs
 
-The `CertiCoq Run` command provides an all-in-one command that produces C files, compiles them with `gcc` (preferably) or `clang` and runs them, redirecting the standard output in the `info` buffer of Coq and standard error in the error output of Coq. 
+The `CertiCoq Eval` command provides an all-in-one command that produces C files, compiles them with `gcc` (preferably) or `clang-11`, dynamically loads the code and runs it, finally reifying the result to a Coq term. In this case the libs are:
+
+```
+RUNTIME_LIBS = gc_stack.o coq_ffi.o prim_int63.o prim_floats.o
+``` 
+
+The `certicoq_eval c k` tactic compiles and evaluates c and passes the reified result to the ltac continuation function k (usually of the form `ltac:(fun c_value => ...)`. Beware that at `Qed` time, Coq cannot call back the compiler, any conversion between `c` and `c_value` that is necessary for typechecking will be performed by the standard conversion algorithm of Coq.
+
 
 # Printing λANF 
 
