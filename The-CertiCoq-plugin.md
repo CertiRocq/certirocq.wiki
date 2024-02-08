@@ -49,11 +49,12 @@ CertiCoq Compile <options> <definitions>
   Extract Constants [ constant1 => "c_function1" (with tinfo)?,
                       ... , 
                       constantN => "c_functionN" ]
-  Include [ "file1.h", "/foo/bar.h" as absolute, ..., "fileM.h" as library ].
+  Include [ "file1.h", "/foo/bar.h" as absolute, ..., "fileM.h" as library, "file_C.h" "file_coq.h" as library ].
 ```
 
 The above command will map and specify which Gallina constants are compiled to which functions and the files that contain the function declarations (that will be included in the generated C code). The optional `with tinfo` annotation is necessary when the C functions needs to use the garbage collectors interface, e.g. when it allocates. 
 By default the includes are used as is when compiling the C code, the `as absolute` qualifier passes the absolute path while the `as library` qualifier expects the file to be in CertiCoq's runtime directory (usually `` `coqc -where`/user-contrib/CertiCoq/Plugin/runtime``).
+When both `"file_C.h"` and `"file_coq.h"` are given with the `as library` qualifier, the first is used for all the commands below except for `CertiCoq Eval` which allows to dynamically link the code to Coq, in which case `file_coq.h` and `file_coq.c` can use OCaml's FFI to call back Coq APIs.
 
 An N-ary Gallina function should be implemented with an N-ary C function unless it allocates, in case it gets an additional first argument of type `thread_info*` (defined in `gc_stack.h` or `gc.h`). Note that in Gallina the constant is still a first-class function that can be handled as an ordinary function (e.g., partial application).  
 
