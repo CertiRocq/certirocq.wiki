@@ -134,6 +134,13 @@ RUNTIME_LIBS = gc_stack.o coq_ffi.o prim_int63.o prim_floats.o
 
 The `certicoq_eval c k` tactic compiles and evaluates c and passes the reified result to the ltac continuation function k (usually of the form `ltac:(fun c_value => ...)`. Beware that at `Qed` time, Coq cannot call back the compiler, any conversion between `c` and `c_value` that is necessary for typechecking will be performed by the standard conversion algorithm of Coq.
 
+# Compiling and running standalone programs
+
+The `CertiCoq Run` command provides an all-in-one command that produces C files, compiles them with `gcc` (preferably) or `clang-11`, and runs them, redirecting standard output to Coq's info channel and standard error to Coq's warnings channel. The generated program can also be run standalone outside of Coq in this case. The libraries in this case are:
+
+```
+RUNTIME_LIBS = gc_stack.o coq_c_ffi.o prim_int63.o prim_floats.o
+``` 
 
 # Printing λANF 
 
