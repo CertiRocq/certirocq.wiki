@@ -2,11 +2,12 @@ A _Coq data structure_ is one built using [OCaml-style representations](https://
 
 ## Building Coq data structures outside the Coq heap
 
-C programs may build Coq data structures outside the g.c. heap, and the Coq programs can traverse such structures without problems.  These are called "outliers".  But such structures _must not point into the g.c. heap_ unless special care is taken that we will not describe here.
+C programs may build Coq data structures outside the g.c. heap, and the Coq programs can traverse such structures without problems.  These are called "outliers".  But such structures _must not point into the g.c. heap_ unless special care is taken; see below
+under "global variables that point into the Coq heap."
 
 For example, one simple model of calling Coq from C is:  build a query in the form of a Coq value, using Coq data structures outside the g.c. heap.  Pass the root pointer to the Coq program, which will build its answer on the g.c. heap and return it.  Then the C program can traverse the response.
 
-This is a quite simple model, and it allows the C program to almost ignore that there is a garbage collector at all.  To use this model, build the query data structure using the "C heap" forms of glue-code constructor functions, such as `make_Coq_Init_Datatypes_list_cons` described in the [Glue Code and FFI](Glue-Code-and-FFI) chapter.  Call the top-level certicoq-generated C function, passing the root of this data structure as an argument.  That function will create its own g.c. heap, run, and return a pointer into that g.c. heap.  Then the C code traverses the answer, oblivious of the fact that it's in the g.c. heap.  Finally, the g.c. heap can be deallocated if desired.
+This is a quite simple model, and it allows the C program to almost ignore that there is a garbage collector at all.  To use this model, build the query data structure using the "C heap" forms of glue-code constructor functions, such as `make_Coq_Init_Datatypes_list_cons` described in the [Glue Code and FFI](Glue-Code-and-FFI) chapter.  Call the top-level certicoq-generated C function, passing the root of this data structure as an argument.  That function will create its own g.c. heap, run, and return a pointer into that g.c. heap.  Then the C code traverses the answer, oblivious of the fact that it's in the g.c. heap.  Finally, the g.c. heap can be deallocated with `free_heap(h);` or it can be reset by calling `reset_heap(h);` before the next call to a Coq function.
 
 This protocol avoids all problems with calling the garbage collector from C, or (from C) calling functions that call functions that call the garbage collector, because there are never any non-outlier pointers within C variables at the time the garbage collector runs.
 
@@ -16,7 +17,11 @@ Some C programs need to interact more intimately with Coq functions:  for exampl
 
 In a garbage-collected language, the collector needs to be told where all the _roots_ of the graph are, within the stack or local variables of the executing program.  Source languages that are designed to be garbage-collected have [compilers that produce stack-maps](https://dl.acm.org/doi/pdf/10.1145/143103.143140) showing where are all the pointers.  But C is not such a language, and C compilers do not produce such maps.  Therefore we adapt a technique from [McCreight, Chevalier, and Tolmach](https://dl.acm.org/doi/10.1145/1863543.1863584): we embed a linked list of root-pointer frames within the stack frames of the C functions, in source code.
 
-C functions participating in this protocol take an `tinfo` argument of type `struct thread_info *`.  Within the `tinfo` are pointers to the garbage-collector's heap-management data as well as the stack of root-pointer frames that the C program must manage.  When we enter the C function, we can assume that all the C and Coq functions below it on the stacks may have local variables that are live pointers into the g.c. heap; and that these are recorded in the stack-of-frames.  If the C function calls the garbage collector, or calls another C or Coq function that might eventually call the garbage collector, it simply passes this `tinfo` along.  
+C functions participating in this protocol take an `tinfo` argument of type `struct thread_info *`.  Within the `tinfo` are pointers to the garbage-collector's heap-management data as well as the stack of root-pointer frames that the C program must manage.  
+
+### Local variables that point into the Coq heap
+
+When we enter the C function, we can assume that all the C and Coq functions below it on the stacks may have local variables that are live pointers into the g.c. heap; and that these are recorded in the stack-of-frames.  If the C function calls the garbage collector, or calls another C or Coq function that might eventually call the garbage collector, it simply passes this `tinfo` along.  
 
 But if the C function creates or retains (in its own local variables) pointers into the g.c. heap that are live across a call to (a function which might call) the collector, then it must record these pointers into a new frame on the stack-of-frames before the outgoing call, and then fetch these pointers back (popping the frame) after the outgoing call.  "Live across the call" means that the value of this local variable might be used by the C function after the called function returns.
 
@@ -46,6 +51,19 @@ We are developing some C macros to assist in producing this code; watch this spa
 > * `BEGINFRAME` allocates and initializes the frame at the beginning of the function
 > * `LIVEPOINTERS1`, `LIVEPOINTERS2`, etc. generate the pattern for saving variables, calling a function, and fetching variables back
 > * `ENDFRAME` provides matching close braces for BEGINFRAME.
+
+### Global variables (and fields of malloc/free data structures) that point into the Coq heap
+
+Global variables or fields of malloc/free data structures that contain Coq heap pointers must also be registered with the garbage
+collector.  There are two ways of doing this.
+- The simplest method is: instead of assigning `p.field = q;` say instead  `certicoq_modify(tinfo,p,q);`  where `p.field` is in the C program's global memory or malloc/free heap, `q` is a pointer into the Coq heap, and `tinfo` is the thread-info pointer.  The disadvantage to this method is that `p.field` must never be deallocated, i.e., you can't call `free(p).`  But when you're done with the pointer you can, and should, assign a null
+pointer into `p`, that is, `certicoq_modify(tinfo,p,(value)1);`  so that the garbage collector can at least free up the 
+data structure in the Coq heap that `q` pointed to.
+- If you want to be able to `free(p)`, then don't use `certicoq_modify`.  Instead, you will add `p` to the stack of frames (described
+above), at the bottom of the stack, underneath all the frames that are used for C function local variables.  This is demonstrated
+in the [Certicoq Set Library](https://github.com/jpaykin/certicoq-set-library).  Since `struct stack_frame` is a singly linked list,
+that implementation wraps a doubly-linked list around the bottom portion of it (i.e., the global-variables portion) for convenience
+in deleting single items.
 
 ## Allocating on the g.c. heap
 
