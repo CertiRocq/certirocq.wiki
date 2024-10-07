@@ -56,7 +56,7 @@ We are developing some C macros to assist in producing this code; watch this spa
 
 Global variables or fields of malloc/free data structures that contain Coq heap pointers must also be registered with the garbage
 collector.  There are two ways of doing this.
-- The simplest method is: instead of assigning `p.field = q;` say instead  `certicoq_modify(tinfo,p,q);`  where `p.field` is in the C program's global memory or malloc/free heap, `q` is a pointer into the Coq heap, and `tinfo` is the thread-info pointer.  The disadvantage to this method is that `p.field` must never be deallocated, i.e., you can't call `free(p).`  But when you're done with the pointer you can, and should, assign a null
+- The simplest method is: instead of assigning `p.field = q;` say instead  `certicoq_modify(tinfo,&p.field,q);`  where `p.field` is in the C program's global memory or malloc/free heap, `q` is a pointer into the Coq heap, and `tinfo` is the thread-info pointer.  The disadvantage to this method is that `p.field` must never be deallocated, i.e., you can't call `free(p).`  But when you're done with the pointer you can, and should, assign a null
 pointer into `p`, that is, `certicoq_modify(tinfo,p,(value)1);`  so that the garbage collector can at least free up the 
 data structure in the Coq heap that `q` pointed to.
 - If you want to be able to `free(p)`, then don't use `certicoq_modify`.  Instead, you will add `p` to the stack of frames (described
