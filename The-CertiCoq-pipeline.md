@@ -5,7 +5,7 @@ We reify a Gallina program to its Gallina AST using [MetaCoq](https://github.com
 Status: TCB
 
 2. **Erasure** (PCUIC -> λbox)  
-We erase types and proofs using [MetaCoq](https://github.com/MetaCoq)'s verified erasure.
+We erase types and proofs using [MetaCoq](https://github.com/MetaCoq)'s verified erasure.   
 Status: Verified.
 
 3. **λbox -> λboxMut**  
