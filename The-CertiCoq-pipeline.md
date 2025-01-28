@@ -2,9 +2,11 @@ This page explains briefly the CertiCoq pipeline and its verification status.
 
 1. **Reification** (Gallina -> PCUIC)  
 We reify a Gallina program to its Gallina AST using [MetaCoq](https://github.com/MetaCoq)'s reification facility.
+Status: TCB
 
 2. **Erasure** (PCUIC -> λbox)  
 We erase types and proofs using [MetaCoq](https://github.com/MetaCoq)'s verified erasure.
+Status: Verified.
 
 3. **λbox -> λboxMut**  
 λboxMut is a slight variation of λbox using mutual inductive types instead of nested inductive types.  
