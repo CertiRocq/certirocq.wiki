@@ -54,7 +54,7 @@ CertiRocq Compile <options> <definitions>
 
 The above command will map and specify which Gallina constants are compiled to which functions and the files that contain the function declarations (that will be included in the generated C code). The optional `with tinfo` annotation is necessary when the C code needs to use the garbage collector's interface, e.g. when it allocates. 
 By default the includes are used as is when compiling the C code, so they are `#include`d in quotes and should be in the same directory as the generated code. The `as absolute` qualifier passes the absolute path while the `as library` qualifier expects the file to be in CertiRocq's runtime directory (usually `` `coqc -where`/user-contrib/CertiRocq/Plugin/runtime``).
-When both `"file_C.h"` and `"file_coq.h"` are given with the `as library` qualifier, the first is used for all the commands below except for `CertiRocq Eval` which allows to dynamically link the code to Coq, in which case `file_coq.h` and `file_coq.c` can use OCaml's FFI to call back Coq APIs.
+When both `"file_C.h"` and `"file_coq.h"` are given with the `as library` qualifier, the first is used for all the commands below except for `CertiRocq Eval` which allows to dynamically link the code to Rocq, in which case `file_coq.h` and `file_coq.c` can use OCaml's FFI to call back Rocq APIs.
 
 An N-ary Gallina function should be implemented with an N-ary C function unless it allocates, in case it gets an additional first argument of type `thread_info*` (defined in `gc_stack.h` or `gc.h`). Note that in Gallina the constant is still a first-class function that can be handled as an ordinary function (e.g., partial application).  
 
@@ -84,16 +84,16 @@ The code generated through this command is described in more detail in a [[separ
 
 # Default FFI implementations
 
-When loading `CertiRocq.CertiRocq`, one gets FFI implementations for primitive integer (`CertiRocq.PrimInt63`) and floating point (`CertiRocq.PrimFloats`) operations along with an interface for calling Coq back `CertiRocq.CoqMsgFFI`. This module provides the following functions that are realized by calling back Coq:
+When loading `CertiRocq.CertiRocq`, one gets FFI implementations for primitive integer (`CertiRocq.PrimInt63`) and floating point (`CertiRocq.PrimFloats`) operations along with an interface for calling Rocq back `CertiRocq.RocqMsgFFI`. This module provides the following functions that are realized by calling back Rocq:
 
 ```coq
-Axiom (coq_msg_info : string -> unit).
-Axiom (coq_msg_notice : string -> unit).
-Axiom (coq_msg_debug : string -> unit).
-Axiom (coq_user_error : string -> unit).
+Axiom (msg_info : string -> unit).
+Axiom (msg_notice : string -> unit).
+Axiom (msg_debug : string -> unit).
+Axiom (user_error : string -> unit).
 ```
 
-These send message to the various channels available in Coq's IDEs (info, notices, debug) or raise an error. 
+These send message to the various channels available in Rocq's IDEs (info, notices, debug) or raise an error. 
 
 # Compiling the generated C code
 
@@ -103,7 +103,7 @@ This is currently done manually:
 * The files `gc_stack.c` (or `gc.c` if -cps is used), gc.h, values.h must be included (and .o files linked) from the `RUNTIME_PATH` directory 
 which one can define as:
 ```
-RUNTIME_PATH=`coqc -where`/user-contrib/CertiRocq/Plugin/runtime/
+RUNTIME_PATH=`rocq c -where`/user-contrib/CertiRocq/Plugin/runtime/
 ```
 
 The recommended compilation command is then: 
@@ -117,37 +117,37 @@ where `filename.c` is the generated C code, `glue.c` is the generated glue code,
 There are a few options for `${RUNTIME_LIBS}`:
 
 - It must include `gc_stack.o` when using the ANF pipeline or `gc.o` when using the CPS pipeline.
-- If the code is expected to be linked to Coq afterwards, use `coq_ffi.o` to bind the `coq_msg_*` functions with Coq's code. Otherwise use `coq_c_ffi.o` to bind those to functions that print to standard output and standard error, or exit the program after printing a message on `coq_user_error`.
+- If the code is expected to be linked to Rocq afterwards, use `rocq_ffi.o` to bind the `rocq_msg_*` functions with Rocq's code. Otherwise use `rocq_c_ffi.o` to bind those to functions that print to standard output and standard error, or exit the program after printing a message on `user_error`.
 - If the code is using primitive integers or floats, it must include `prim_int63.o` and `prim_floats.o` respectively.
 
 Hence the standard setting to build a standalone executable is:
 ```
-RUNTIME_LIBS = gc_stack.o coq_c_ffi.o prim_int63.o prim_floats.o
+RUNTIME_LIBS = gc_stack.o rocq_c_ffi.o prim_int63.o prim_floats.o
 ``` 
 
 # Compiling and running programs
 
-The `CertiRocq Eval` command provides an all-in-one command that produces C files, compiles them with `gcc` (preferably) or `clang-11`, dynamically loads the code and runs it, finally reifying the result to a Coq term. In this case the libs are:
+The `CertiRocq Eval` command provides an all-in-one command that produces C files, compiles them with `gcc` (preferably) or `clang-11`, dynamically loads the code and runs it, finally reifying the result to a Rocq term. In this case the libs are:
 
 ```
-RUNTIME_LIBS = gc_stack.o coq_ffi.o prim_int63.o prim_floats.o
+RUNTIME_LIBS = gc_stack.o rocq_ffi.o prim_int63.o prim_floats.o
 ``` 
 
-The `certirocq_eval c k` tactic compiles and evaluates c and passes the reified result to the ltac continuation function k (usually of the form `ltac:(fun c_value => ...)`. Beware that at `Qed` time, Coq cannot call back the compiler, any conversion between `c` and `c_value` that is necessary for typechecking will be performed by the standard conversion algorithm of Coq.
+The `certirocq_eval c k` tactic compiles and evaluates c and passes the reified result to the ltac continuation function k (usually of the form `ltac:(fun c_value => ...)`. Beware that at `Qed` time, Rocq cannot call back the compiler, any conversion between `c` and `c_value` that is necessary for typechecking will be performed by the standard conversion algorithm of Rocq.
 
 # Compiling and running standalone programs
 
-The `CertiRocq Run` command provides an all-in-one command that produces C files, compiles them with `gcc` (preferably) or `clang-11`, and runs them, redirecting standard output to Coq's info channel and standard error to Coq's warnings channel. The generated program can also be run standalone outside of Coq in this case. The libraries in this case are:
+The `CertiRocq Run` command provides an all-in-one command that produces C files, compiles them with `gcc` (preferably) or `clang-11`, and runs them, redirecting standard output to Rocq's info channel and standard error to Rocq's warnings channel. The generated program can also be run standalone outside of Rocq in this case. The libraries in this case are:
 
 ```
-RUNTIME_LIBS = gc_stack.o coq_c_ffi.o prim_int63.o prim_floats.o
+RUNTIME_LIBS = gc_stack.o rocq_c_ffi.o prim_int63.o prim_floats.o
 ``` 
 
 # Printing λANF 
 
 The CertiRocq plugin allows to emit λANF, the core intermediate representation of CertiRocq. 
 
-```coq
+```rocq
 CertiRocq Show IR <options> <definition>.
 
 CertiRocq Show IR <options> <definition> 
