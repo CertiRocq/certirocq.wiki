@@ -2,19 +2,19 @@ The CertiRocq plugin provides commands to compile Gallina programs to [Clight](h
 
 The CertiRocq plugin can be loaded with: 
  
-```coq
+```rocq
 From CertiRocq.Plugin Require Import CertiRocq.
 ```
 
 For usage information type:  
 
-```coq
+```rocq
 CertiRocq -help.
 ```
 
 # Compiling Gallina to C
 
-```coq
+```rocq
 CertiRocq Compile <options> <definition>.
 ```
 
@@ -44,17 +44,17 @@ Note that compiling code that contains computationally relevant axioms will fail
 
 CertiRocq supports mapping Gallina constants (including axioms) to specific C functions.
 
-```coq
+```rocq
 CertiRocq Compile <options> <definitions>
   Extract Constants [ constant1 => "c_function1" (with tinfo)?,
                       ... , 
                       constantN => "c_functionN" ]
-  Include [ "file1.h", "/foo/bar.h" as absolute, ..., "fileM.h" as library, "file_C.h" "file_coq.h" as library ].
+  Include [ "file1.h", "/foo/bar.h" as absolute, ..., "fileM.h" as library, "file_C.h" "file_rocq.h" as library ].
 ```
 
 The above command will map and specify which Gallina constants are compiled to which functions and the files that contain the function declarations (that will be included in the generated C code). The optional `with tinfo` annotation is necessary when the C code needs to use the garbage collector's interface, e.g. when it allocates. 
-By default the includes are used as is when compiling the C code, so they are `#include`d in quotes and should be in the same directory as the generated code. The `as absolute` qualifier passes the absolute path while the `as library` qualifier expects the file to be in CertiRocq's runtime directory (usually `` `coqc -where`/user-contrib/CertiRocq/Plugin/runtime``).
-When both `"file_C.h"` and `"file_coq.h"` are given with the `as library` qualifier, the first is used for all the commands below except for `CertiRocq Eval` which allows to dynamically link the code to Rocq, in which case `file_coq.h` and `file_coq.c` can use OCaml's FFI to call back Rocq APIs.
+By default the includes are used as is when compiling the C code, so they are `#include`d in quotes and should be in the same directory as the generated code. The `as absolute` qualifier passes the absolute path while the `as library` qualifier expects the file to be in CertiRocq's runtime directory (usually `` `rocq c -where`/user-contrib/CertiRocq/Plugin/runtime``).
+When both `"file_C.h"` and `"file_rocq.h"` are given with the `as library` qualifier, the first is used for all the commands below except for `CertiRocq Eval` which allows to dynamically link the code to Rocq, in which case `file_rocq.h` and `file_rocq.c` can use OCaml's FFI to call back Rocq APIs.
 
 An N-ary Gallina function should be implemented with an N-ary C function unless it allocates, in case it gets an additional first argument of type `thread_info*` (defined in `gc_stack.h` or `gc.h`). Note that in Gallina the constant is still a first-class function that can be handled as an ordinary function (e.g., partial application).  
 
@@ -64,7 +64,7 @@ The arguments and the results of the C functions must fit into machine integers 
 
 For modular registration of extracted constants, use the `CertiRocq Register` command:
 
-```coq
+```rocq
 CertiRocq Register 
   [ constant1 => "c_function1", 
     ... , 
@@ -76,7 +76,7 @@ The effects of `CertiRocq Register` commands can be accumulated to register FFI 
 
 If you are writing foreign functions in C, you will want to generate glue code. The command that generates glue code is `CertiRocq Generate Glue`:
 
-```coq
+```rocq
 CertiRocq Generate Glue -file "glue" [ bool, nat, option ].
 ```
 
@@ -86,7 +86,7 @@ The code generated through this command is described in more detail in a [[separ
 
 When loading `CertiRocq.CertiRocq`, one gets FFI implementations for primitive integer (`CertiRocq.PrimInt63`) and floating point (`CertiRocq.PrimFloats`) operations along with an interface for calling Rocq back `CertiRocq.RocqMsgFFI`. This module provides the following functions that are realized by calling back Rocq:
 
-```coq
+```rocq
 Axiom (msg_info : string -> unit).
 Axiom (msg_notice : string -> unit).
 Axiom (msg_debug : string -> unit).
