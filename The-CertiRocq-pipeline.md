@@ -1,11 +1,11 @@
-This page explains briefly the CertiCoq pipeline and its verification status. 
+This page explains briefly the CertiRocq pipeline and its verification status. 
 
 1. **Reification** (Gallina -> PCUIC)  
-We reify a Gallina program to its Gallina AST using [MetaCoq](https://github.com/MetaCoq)'s reification facility.
+We reify a Gallina program to its Gallina AST using [MetaRocq](https://github.com/MetaRocq/metarocq)'s reification facility.
 Status: TCB
 
 2. **Erasure** (PCUIC -> λbox)  
-We erase types and proofs using [MetaCoq](https://github.com/MetaCoq)'s verified erasure.   
+We erase types and proofs using [MetaRocq](https://github.com/MetaRocq/metarocq/erasure)'s verified erasure.   
 Status: Verified.
 
 3. **λbox -> λboxMut**  
@@ -17,7 +17,7 @@ Let-binds the environment at the beginning of the program.
 Status: Verified
 
 5. **ANF translation** (λboxLocal -> λΑΝF)  
-Converts λboxLocal to λANF, the core intermediate representation of CertiCoq. By default we use direct-style translation, but  
+Converts λboxLocal to λANF, the core intermediate representation of CertiRocq. By default we use direct-style translation, but  
 Status of CPS translation: Verified  
 Status of direct translation: Proof underway
 
