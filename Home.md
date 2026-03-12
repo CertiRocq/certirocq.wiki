@@ -1,4 +1,4 @@
-Welcome to the CertiCoq wiki. The Wiki provides documentation for the CertiCoq compiler. 
+Welcome to the CertiCoq wiki. The Wiki provides documentation for the CertiRocq compiler. 
 
 # Contents 
 
