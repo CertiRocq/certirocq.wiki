@@ -1,4 +1,7 @@
-Welcome to the CertiCoq wiki. The Wiki provides documentation for the CertiRocq compiler. 
+Welcome to the CertiRocq wiki. The Wiki provides documentation for the CertiRocq compiler. 
+
+<img align="center" width="50%" alt="CERTIROCQ_LOGO-inline-1" src="https://github.com/user-attachments/assets/f1884709-9cdb-4056-a3c7-20389bf0546e" />
+
 
 # Contents 
 
