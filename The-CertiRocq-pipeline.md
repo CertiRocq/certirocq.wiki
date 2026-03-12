@@ -39,7 +39,6 @@ Compiles λΑΝF^C to C-code.  Currently there are two code-generation procedure
 - The new code generator, that handles the full fragment of λΑΝF^C.    
   Status: Proof underway
 
-
-7bis. **WebAssembly code generation**  (λΑΝF^C -> Wasm)  
-Compiles λΑΝF^C to Wasme.    
-  Status: : ✅ Verified
+8. **WebAssembly code generation**  (λΑΝF^C -> Wasm)  
+Compiles λΑΝF^C to Wasm.  \
+  Status: ✅ Verified
