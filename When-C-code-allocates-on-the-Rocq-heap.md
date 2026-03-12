@@ -7,7 +7,7 @@ under "global variables that point into the Rocq heap."
 
 For example, one simple model of calling Rocq from C is:  build a query in the form of a Rocq value, using Rocq data structures outside the g.c. heap.  Pass the root pointer to the Rocq program, which will build its answer on the g.c. heap and return it.  Then the C program can traverse the response.
 
-This is a quite simple model, and it allows the C program to almost ignore that there is a garbage collector at all.  To use this model, build the query data structure using the "C heap" forms of glue-code constructor functions, such as `make_Rocq_Init_Datatypes_list_cons` described in the [Glue Code and FFI](Glue-Code-and-FFI) chapter.  Call the top-level certirocq-generated C function, passing the root of this data structure as an argument.  That function will create its own g.c. heap, run, and return a pointer into that g.c. heap.  Then the C code traverses the answer, oblivious of the fact that it's in the g.c. heap.  Finally, the g.c. heap can be deallocated with `free_heap(h);` or it can be reset by calling `reset_heap(h);` before the next call to a Rocq function.
+This is a quite simple model, and it allows the C program to almost ignore that there is a garbage collector at all.  To use this model, build the query data structure using the "C heap" forms of glue-code constructor functions, such as `make_Corelib_Init_Datatypes_list_cons` described in the [Glue Code and FFI](Glue-Code-and-FFI) chapter.  Call the top-level certirocq-generated C function, passing the root of this data structure as an argument.  That function will create its own g.c. heap, run, and return a pointer into that g.c. heap.  Then the C code traverses the answer, oblivious of the fact that it's in the g.c. heap.  Finally, the g.c. heap can be deallocated with `free_heap(h);` or it can be reset by calling `reset_heap(h);` before the next call to a Rocq function.
 
 This protocol avoids all problems with calling the garbage collector from C, or (from C) calling functions that call functions that call the garbage collector, because there are never any non-outlier pointers within C variables at the time the garbage collector runs.
 
@@ -69,7 +69,7 @@ in deleting single items.
 
 C programs may allocate on the g.c. heap using glue-code functions for constructors of inductive data types whose names start with the word `alloc`, such as 
 ```
-value alloc_make_Rocq_Init_Datatypes_nat_S(struct thread_info *, value);
+value alloc_make_Corelib_Init_Datatypes_nat_S(struct thread_info *, value);
 ```
 which is the `S` constructor of the `nat` data type.  Those functions never call the garbage collector, so a precondition for calling them is that there is enough space in the "nursery" of the heap.  This can be tested as,
 ```
