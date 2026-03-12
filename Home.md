@@ -10,7 +10,7 @@ Useful information about the usage of the CertiRocq plugin.
 2. [The bootstrapped CertiRocqC and CertiRocqChk Plugins](https://github.com/PrincetonUniversity/certicoq/wiki/The-bootstrapped-plugins)  
 Useful information about the bootstrapped plugins.
 3. [The CertiRocq Pipeline](https://github.com/PrincetonUniversity/certicoq/wiki/The-CertiRocq-pipeline)  
-Information about the CertiCoq pipeline and its current verification status.
+Information about the CertiRocq pipeline and its current verification status.
 4. [Glue Code and FFI](https://github.com/PrincetonUniversity/certicoq/wiki/Glue-Code-and-FFI)  
 Information about interfacing with the generated C code.
 5. [Memory Model and Garbage Collection](https://github.com/PrincetonUniversity/certicoq/wiki/Memory-Model-and-Garbage-Collection)  
