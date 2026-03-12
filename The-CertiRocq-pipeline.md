@@ -1,11 +1,13 @@
 This page explains briefly the CertiRocq pipeline and its verification status. 
 
 1. **Reification** (Gallina -> PCUIC)  
-We reify a Gallina program to its Gallina AST using [MetaRocq](https://github.com/MetaRocq/metarocq)'s reification facility.
-Status: TCB
+  We reify a Gallina program to its Gallina PCUIC AST using [MetaRocq](https://github.com/MetaRocq/metarocq)'s reification facility.
+  This is documented in the [MetaRocq papers](https://metarocq.github.io/#papers). 
+  Status: The (quite simple) quoting function is in the TCB. The translation to PCUIC is verified.
 
 2. **Erasure** (PCUIC -> λbox)  
-We erase types and proofs using [MetaRocq](https://github.com/MetaRocq/metarocq/erasure)'s verified erasure.   
+We erase types and proofs using [MetaRocq](https://github.com/MetaRocq/metarocq/erasure)'s verified erasure.
+This is documented in Matthieu Sozeau's [habilitation thesis](https://nantes-universite.hal.science/tel-05544162v1).
 Status: Verified.
 
 3. **λbox -> λboxMut**  
