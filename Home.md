@@ -17,3 +17,4 @@ Information about interfacing with the generated C code.
 Lightweight description of CertiRocq's memory representation and runtime. 
 6. [When C code allocates on the Rocq heap](When-C-code-allocates-on-the-Rocq-heap)  
 How to write C functions that interface with Rocq functions
+7. [The WebAssembly backend](https://github.com/CertiRocq/certirocq/wiki/The-WebAssembly-backend)
