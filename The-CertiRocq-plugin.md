@@ -169,5 +169,4 @@ The generated binaries adhere to the 1.0 standard of WebAssembly, but additional
 To run such a Wasm binary one needs a small helper script, that 1) sets up the Wasm runtime, 2) invokes the main function, and 3) obtains and pretty-prints the result.
 CertiRocq-generated Wasm binaries were tested to run with [Wasmtime+Python](https://github.com/womeier/certicoqwasm-testing/blob/master/evaluation/run-wasmtime.py) and [Node+JavaScript](https://github.com/CertiRocq/certirocq/blob/master/benchmarks/wasm/js/run_wasm.js).
 
-(It is also possible to insert custom Wasm code that calls the main function, but that might be a bit tricky, see e.g. [here](https://github.com/womeier/certicoqwasm-testing/blob/master/demo_blockchain_smartcontract/Makefile#L6).
-
+It is also possible to insert custom Wasm code into the binary that interacts with the generated parts directly. This may be a bit tricky though, see e.g. [here](https://github.com/womeier/certicoqwasm-testing/blob/master/demo_blockchain_smartcontract/Makefile#L6).
