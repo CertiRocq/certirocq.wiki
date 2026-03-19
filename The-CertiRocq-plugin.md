@@ -163,11 +163,11 @@ Note that the program is printed after compilation through the λANF pipeline, a
 ```rocq
 CertiRocq Compile Wasm <options> <definition>.
 ```
-This command produces a single WebAssembly binary that can be run with a Wasm runtime.
+This command uses the same pipeline as the C backend, but produces a single WebAssembly binary that can be run with any modern Wasm runtime.
 The generated binaries adhere to the 1.0 standard of WebAssembly, but additionally use Tail-Call instructions. (The Tail-Call proposal is part of the Wasm 3.0 standard and [supported](https://webassembly.org/features/) by the major engines.)
 
-To run a Wasm binary one needs a small helper script, that 1) sets up the Wasm runtime, 2) invokes the main function, and 3) obtains and pretty-prints the result.
+To run such a Wasm binary one needs a small helper script, that 1) sets up the Wasm runtime, 2) invokes the main function, and 3) obtains and pretty-prints the result.
 CertiRocq-generated Wasm binaries were tested to run with [Wasmtime+Python](https://github.com/womeier/certicoqwasm-testing/blob/master/evaluation/run-wasmtime.py) and [Node+JavaScript](https://github.com/CertiRocq/certirocq/blob/master/benchmarks/wasm/js/run_wasm.js).
 
-(It is also possible to insert custom Wasm code into these binaries, but that might be a bit tricky, see e.g. [here](https://github.com/womeier/certicoqwasm-testing/blob/master/demo_blockchain_smartcontract/Makefile#L6).
+(It is also possible to insert custom Wasm code that calls the main function, but that might be a bit tricky, see e.g. [here](https://github.com/womeier/certicoqwasm-testing/blob/master/demo_blockchain_smartcontract/Makefile#L6).
 
