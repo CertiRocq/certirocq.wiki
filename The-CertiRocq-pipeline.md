@@ -40,5 +40,5 @@ Compiles λΑΝF^C to C-code.  Currently there are two code-generation procedure
   Status: Proof underway
 
 8. **WebAssembly code generation**  (λΑΝF^C -> Wasm)  
-Compiles λΑΝF^C to Wasm.  \
+Compiles λΑΝF^C to Wasm. Implementation and proof are inspired by the C-backend and described in [CPP'25].(https://dl.acm.org/doi/10.1145/3703595.3705879) \
   Status: ✅ Verified
