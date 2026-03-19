@@ -158,7 +158,7 @@ CertiRocq Show IR <options> <definition>
 
 Note that the program is printed after compilation through the λANF pipeline, and it is closure-converted and hoisted (i.e., all functions are defined at the top-level, just as a C program).
 
-# Compiling Gallina to Wasm and running it
+# Compiling Gallina to Wasm
 
 ```rocq
 CertiRocq Compile Wasm <options> <definition>.
@@ -166,9 +166,5 @@ CertiRocq Compile Wasm <options> <definition>.
 This command produces a single WebAssembly binary that can be run with any modern Wasm runtime.
 The compilation uses the same pipeline as the C backend - up until the λANF layer, so the relevant options are supported (see above).
 
-The generated binaries adhere to the 1.0 standard of WebAssembly, but additionally use Tail-Call instructions. (The Tail-Call proposal is part of the Wasm 3.0 standard and [supported](https://webassembly.org/features/) by the major engines.)
-
-To run such a Wasm binary one needs a small helper script that 1) sets up the Wasm runtime, 2) invokes the main function, and 3) obtains and pretty-prints the result.
-CertiRocq-generated Wasm binaries were tested with [Wasmtime+Python](https://github.com/womeier/certicoqwasm-testing/blob/master/evaluation/run-wasmtime.py) and [Node+JavaScript](https://github.com/CertiRocq/certirocq/blob/master/benchmarks/wasm/js/run_wasm.js).
-
-It is also possible to insert custom Wasm code into the binary that interacts with the generated parts directly. This may be a bit tricky though, see e.g. [here](https://github.com/womeier/certicoqwasm-testing/blob/master/demo_blockchain_smartcontract/Makefile#L6). There are some more examples in [this repo](https://github.com/womeier/certicoqwasm-testing).
+The generated binary adheres to the 1.0 standard of WebAssembly, but may additionally use Tail-Call instructions. (The Tail-Call proposal is part of the Wasm 3.0 standard and [supported](https://webassembly.org/features/) by the major engines.)
+How to run such a Wasm binary is described [here](https://github.com/CertiRocq/certirocq/wiki/The-WebAssembly-backend).
