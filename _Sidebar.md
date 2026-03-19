@@ -4,3 +4,4 @@
 * [The CertiRocq Pipeline](The-CertiRocq-pipeline)
 * [Glue Code and FFI](Glue-Code-and-FFI)
 * [Memory Model and Garbage Collection](Memory-Model-and-Garbage-Collection)
+* [Wasm backend](Wasm-backend)
