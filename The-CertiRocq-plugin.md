@@ -156,4 +156,12 @@ CertiRocq Show IR <options> <definition>
                       constantN => "c_functionN" ].
 ```
 
-Note that the program is printed after compilation through the λANF pipeline, and it is closure-converted and hoisted (i.e., all functions are defined at the top-level, just as a C program). 
+Note that the program is printed after compilation through the λANF pipeline, and it is closure-converted and hoisted (i.e., all functions are defined at the top-level, just as a C program).
+
+# Compiling Gallina to Wasm
+
+```rocq
+CertiRocq Compile Wasm <options> <definition>.
+```
+This command produces a single WebAssembly binary that can be run with any recent Wasm-runtime (the generated binary is valid according to the Wasm 1.0 standard + Tail Call proposal).
+
